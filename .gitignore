@@ -1,0 +1,55 @@
+﻿# ==============================
+# Environment variables / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# Local Spring configuration
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# ==============================
+# Java / Maven
+# ==============================
+*.class
+*.log
+target/
+build/
+.gradle/
+
+# ==============================
+# Node / React / Vite
+# ==============================
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==============================
+# IDEs
+# ==============================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.swp
+*.bak
