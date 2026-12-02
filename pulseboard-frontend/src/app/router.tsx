@@ -5,7 +5,7 @@ import {
 } from "react-router-dom";
 
 import AppLayout from "@/components/layout/AppLayout";
-import PlaceholderPage from "@/components/shared/PlaceholderPage";
+import PatternDetailPage from "@/features/recurring-issues/pages/PatternDetailPage";
 
 import DashboardPage from "@/features/dashboard/pages/DashboardPage";
 import FeedbackListPage from "@/features/feedback/pages/FeedbackListPage";
@@ -13,6 +13,7 @@ import CreateFeedbackPage from "@/features/feedback/pages/CreateFeedbackPage";
 import FeedbackDetailPage from "@/features/feedback/pages/FeedbackDetailPage";
 import FeedbackImportPage from "@/features/feedback/pages/FeedbackImportPage";
 import ProcessingPage from "@/features/processing/pages/ProcessingPage";
+import RecurringIssuesPage from "@/features/recurring-issues/pages/RecurringIssuesPage";
 
 export const router = createBrowserRouter([
   {
@@ -40,18 +41,16 @@ export const router = createBrowserRouter([
       },
       { path: "/processing", 
         element: <ProcessingPage /> },
-      {
-        path: "/recurring-issues",
-        element: (
-          <PlaceholderPage
-            title="Recurring Issues"
-            description="Explore recurring customer feedback patterns."
-          />
-        ),
+      { path: "/recurring-issues", 
+        element: <RecurringIssuesPage /> 
       },
       {
         path: "/import",
         element: <FeedbackImportPage />,
+      },
+      {
+        path: "/recurring-issues/:patternId",
+        element: <PatternDetailPage />,
       },
     ],
   },

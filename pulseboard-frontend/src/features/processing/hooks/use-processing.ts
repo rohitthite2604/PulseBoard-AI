@@ -10,6 +10,7 @@ import { dashboardKeys } from "@/features/dashboard/hooks/use-dashboard";
 
 import { processingApi } from "../services/processing-api";
 import type { BatchAnalysisRequest } from "../types/processing.types";
+import { patternKeys } from "@/features/recurring-issues/hooks/use-patterns";
 
 export const processingKeys = {
   all: ["processing"] as const,
@@ -56,6 +57,9 @@ export function useRunBatchAnalysis() {
         queryClient.invalidateQueries({
           queryKey: dashboardKeys.all,
         }),
+        queryClient.invalidateQueries({
+          queryKey: patternKeys.all,
+        }),
       ]);
     },
   });
@@ -79,6 +83,9 @@ export function useRetryFailedAnalysis() {
         }),
         queryClient.invalidateQueries({
           queryKey: dashboardKeys.all,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: patternKeys.all,
         }),
       ]);
     },
