@@ -18,12 +18,12 @@ export default function RecurringIssuesPreview({ data }: Props) {
           </p>
         </div>
 
-        <div
-        //   to="/recurring-issues"
+        <Link
+           to="/recurring-issues"
           className="text-sm font-medium text-primary hover:underline"
         >
           View all
-        </div>
+        </Link>
       </div>
 
       {data.content.length === 0 ? (
@@ -33,9 +33,9 @@ export default function RecurringIssuesPreview({ data }: Props) {
       ) : (
         <div className="space-y-4">
           {data.content.map((pattern) => (
-            <div
+            <Link
               key={pattern.id}
-            //   to={`/recurring-issues/${pattern.id}`}
+               to={`/recurring-issues/${pattern.id}`}
               className="block rounded-lg border p-4 transition-colors hover:bg-muted/50"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -51,7 +51,7 @@ export default function RecurringIssuesPreview({ data }: Props) {
               <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
                 {pattern.summary}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
       )}

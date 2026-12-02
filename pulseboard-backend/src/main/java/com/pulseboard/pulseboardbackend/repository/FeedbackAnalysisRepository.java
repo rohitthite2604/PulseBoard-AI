@@ -13,6 +13,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.time.LocalDate;
 
+import java.util.Collection;
 import java.util.List;
 
 public interface FeedbackAnalysisRepository
@@ -101,5 +102,9 @@ public interface FeedbackAnalysisRepository
             @Param("applyDateFilter") boolean applyDateFilter,
             @Param("startDate") LocalDate startDate,
             @Param("endDate") LocalDate endDate
+    );
+
+    List<FeedbackAnalysis> findByFeedback_IdIn(
+            Collection<Long> feedbackIds
     );
 }

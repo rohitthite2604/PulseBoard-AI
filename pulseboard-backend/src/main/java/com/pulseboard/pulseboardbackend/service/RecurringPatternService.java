@@ -23,10 +23,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -273,24 +270,23 @@ public class RecurringPatternService {
     private String extractJson(String aiOutput) {
 
         if (aiOutput == null || aiOutput.isBlank()) {
-            throw new IllegalStateException(
-                    "AI returned an empty response"
-            );
+            throw new IllegalStateException("AI returned an empty response");
         }
 
         String cleaned = aiOutput.trim();
 
-        // Remove Markdown code fences if present.
+        // Remove Markdown code fences.
         cleaned = cleaned.replaceAll(
-                "(?s)^```(?:json)?\\s*",
+                "(?is)^\\s*```(?:json)?\\s*",
                 ""
         );
 
         cleaned = cleaned.replaceAll(
-                "\\s*```$",
+                "(?is)\\s*```\\s*$",
                 ""
         );
 
+        // Extract the JSON object, ignoring surrounding text such as [assistant.
         int firstBrace = cleaned.indexOf('{');
         int lastBrace = cleaned.lastIndexOf('}');
 
@@ -469,4 +465,142 @@ public class RecurringPatternService {
             String urgency
     ) {
     }
+
+
+    @Transactional
+    public int refreshPatternsForCategories(Set<String> affectedCategories) {
+
+        if (affectedCategories == null || affectedCategories.isEmpty()) {
+            log.info("No affected categories found. Skipping pattern refresh.");
+            return 0;
+        }
+
+        // 1. Generate and validate all affected patterns before database changes.
+        List<GeneratedPattern> generatedPatterns = new ArrayList<>();
+
+        for (String category : affectedCategories) {
+
+            List<FeedbackAnalysis> analyses =
+                    feedbackAnalysisRepository
+                            .findByCategoryIgnoreCaseOrderByAnalyzedAtDesc(category)
+                            .stream()
+                            .filter(analysis ->
+                                    analysis.getFeedback().getAnalysisStatus()
+                                            == AnalysisStatus.COMPLETED)
+                            .toList();
+
+            // Categories with fewer than three completed analyses
+            // must not have a recurring pattern.
+            if (analyses.size() < MINIMUM_FEEDBACK_COUNT) {
+                continue;
+            }
+
+            List<FeedbackAnalysis> examples = analyses.stream()
+                    .limit(MAX_FEEDBACK_EXAMPLES)
+                    .toList();
+
+            String summary = generateSummary(category, examples);
+
+            List<String> recommendations = generateRecommendations(
+                    category,
+                    summary,
+                    analyses
+            );
+
+            generatedPatterns.add(
+                    new GeneratedPattern(
+                            category,
+                            summary,
+                            analyses,
+                            recommendations
+                    )
+            );
+        }
+
+        // 2. Synchronize only the affected categories.
+        for (String category : affectedCategories) {
+
+            RecurringPattern existingPattern =
+                    recurringPatternRepository
+                            .findByCategoryIgnoreCase(category)
+                            .orElse(null);
+
+            GeneratedPattern generated = generatedPatterns.stream()
+                    .filter(pattern ->
+                            pattern.category().equalsIgnoreCase(category))
+                    .findFirst()
+                    .orElse(null);
+
+            // The category is no longer eligible.
+            if (generated == null) {
+
+                if (existingPattern != null) {
+                    feedbackRecurringPatternRepository
+                            .deleteByRecurringPattern_Id(existingPattern.getId());
+
+                    recommendationRepository
+                            .deleteByRecurringPatternId(existingPattern.getId());
+
+                    recurringPatternRepository.delete(existingPattern);
+                }
+
+                continue;
+            }
+
+            // Create or update the recurring pattern.
+            RecurringPattern pattern = existingPattern != null
+                    ? existingPattern
+                    : new RecurringPattern();
+
+            pattern.setCategory(generated.category());
+            pattern.setSummary(generated.summary());
+
+            RecurringPattern savedPattern =
+                    recurringPatternRepository.save(pattern);
+
+            // Replace recommendations for this pattern only.
+            recommendationRepository.deleteByRecurringPatternId(
+                    savedPattern.getId()
+            );
+
+            List<Recommendation> newRecommendations =
+                    generated.recommendations()
+                            .stream()
+                            .map(text -> {
+                                Recommendation recommendation = new Recommendation();
+                                recommendation.setRecurringPattern(savedPattern);
+                                recommendation.setRecommendationText(text);
+                                return recommendation;
+                            })
+                            .toList();
+
+            recommendationRepository.saveAll(newRecommendations);
+
+            // Replace feedback relationships for this pattern only.
+            feedbackRecurringPatternRepository
+                    .deleteByRecurringPattern_Id(savedPattern.getId());
+
+            List<FeedbackRecurringPattern> relationships =
+                    generated.analyses()
+                            .stream()
+                            .map(analysis ->
+                                    new FeedbackRecurringPattern(
+                                            analysis.getFeedback(),
+                                            savedPattern
+                                    )
+                            )
+                            .toList();
+
+            feedbackRecurringPatternRepository.saveAll(relationships);
+        }
+
+        log.info(
+                "Category-specific pattern refresh completed. Affected categories: {}, refreshed patterns: {}",
+                affectedCategories.size(),
+                generatedPatterns.size()
+        );
+
+        return generatedPatterns.size();
+    }
+
 }

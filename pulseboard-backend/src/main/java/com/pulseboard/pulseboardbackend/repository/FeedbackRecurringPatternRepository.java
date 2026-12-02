@@ -20,4 +20,6 @@ public interface FeedbackRecurringPatternRepository
     );
 
     long countByRecurringPattern_Id(Long patternId);
+
+    void deleteByRecurringPattern_Id(Long patternId);
 }
