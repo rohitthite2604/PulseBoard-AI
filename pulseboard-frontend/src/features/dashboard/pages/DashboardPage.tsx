@@ -24,44 +24,50 @@ export default function DashboardPage() {
   const recurringPatterns = useDashboardRecurringPatterns();
 
   return (
-    <main className="space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Dashboard
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Understand customer feedback, identify trends and explore recurring issues.
-        </p>
-      </div>
+    <main className="mx-auto max-w-[1600px] space-y-8 p-6 lg:p-8">
 
       {/* KPI Overview */}
-      <section>
-        <h2 className="mb-3 text-lg font-semibold">Overview</h2>
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight">
+            Overview
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            A snapshot of your customer feedback.
+          </p>
+        </div>
 
         {overview.isLoading ? (
-          <p className="text-sm text-muted-foreground">
+          <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
             Loading overview...
-          </p>
+          </div>
         ) : overview.isError ? (
-          <p className="text-sm text-red-600">
+          <div className="rounded-xl border border-red-200 bg-card p-6 text-sm text-red-600">
             Failed to load dashboard overview.
-          </p>
+          </div>
         ) : overview.data ? (
           <DashboardOverview data={overview.data} />
         ) : null}
       </section>
 
       {/* Analytics Charts */}
-      <section>
-        <h2 className="mb-3 text-lg font-semibold">Feedback Analytics</h2>
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight">
+            Feedback Analytics
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Explore sentiment, categories and urgency across analyzed feedback.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
           {sentiment.isLoading ? (
-            <div className="rounded-xl border p-5 text-sm text-muted-foreground">
+            <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
               Loading sentiment distribution...
             </div>
           ) : sentiment.isError ? (
-            <div className="rounded-xl border p-5 text-sm text-red-600">
+            <div className="rounded-xl border border-red-200 bg-card p-6 text-sm text-red-600">
               Failed to load sentiment distribution.
             </div>
           ) : sentiment.data ? (
@@ -69,11 +75,11 @@ export default function DashboardPage() {
           ) : null}
 
           {category.isLoading ? (
-            <div className="rounded-xl border p-5 text-sm text-muted-foreground">
+            <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
               Loading category distribution...
             </div>
           ) : category.isError ? (
-            <div className="rounded-xl border p-5 text-sm text-red-600">
+            <div className="rounded-xl border border-red-200 bg-card p-6 text-sm text-red-600">
               Failed to load category distribution.
             </div>
           ) : category.data ? (
@@ -81,11 +87,11 @@ export default function DashboardPage() {
           ) : null}
 
           {urgency.isLoading ? (
-            <div className="rounded-xl border p-5 text-sm text-muted-foreground">
+            <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
               Loading urgency distribution...
             </div>
           ) : urgency.isError ? (
-            <div className="rounded-xl border p-5 text-sm text-red-600">
+            <div className="rounded-xl border border-red-200 bg-card p-6 text-sm text-red-600">
               Failed to load urgency distribution.
             </div>
           ) : urgency.data ? (
@@ -95,14 +101,23 @@ export default function DashboardPage() {
       </section>
 
       {/* Recent Feedback and Recurring Issues */}
-      <section>
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight">
+            Feedback Insights
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Review recent customer feedback and recurring issues.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
           {recentFeedback.isLoading ? (
-            <div className="rounded-xl border p-5 text-sm text-muted-foreground">
+            <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
               Loading recent feedback...
             </div>
           ) : recentFeedback.isError ? (
-            <div className="rounded-xl border p-5 text-sm text-red-600">
+            <div className="rounded-xl border border-red-200 bg-card p-6 text-sm text-red-600">
               Failed to load recent feedback.
             </div>
           ) : recentFeedback.data ? (
@@ -110,11 +125,11 @@ export default function DashboardPage() {
           ) : null}
 
           {recurringPatterns.isLoading ? (
-            <div className="rounded-xl border p-5 text-sm text-muted-foreground">
+            <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
               Loading recurring issues...
             </div>
           ) : recurringPatterns.isError ? (
-            <div className="rounded-xl border p-5 text-sm text-red-600">
+            <div className="rounded-xl border border-red-200 bg-card p-6 text-sm text-red-600">
               Failed to load recurring issues.
             </div>
           ) : recurringPatterns.data ? (
