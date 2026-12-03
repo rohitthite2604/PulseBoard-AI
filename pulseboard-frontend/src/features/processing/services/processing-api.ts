@@ -50,7 +50,10 @@ export const processingApi = {
   ): Promise<BatchAnalysisResponse> => {
     const response = await apiClient.post<BatchAnalysisResponse>(
       "/analysis/batch",
-      request
+      request,
+      {
+        timeout: 300000, // 5 minutes
+      }
     );
 
     return response.data;
