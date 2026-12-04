@@ -21,10 +21,6 @@ export default function RecurringIssuesPage() {
     return () => window.clearTimeout(timeoutId);
   }, [search]);
 
-  useEffect(() => {
-    setPage(0);
-  }, [category]);
-
   const patternsQuery = usePatterns({
     page,
     size: PAGE_SIZE,
@@ -85,7 +81,10 @@ export default function RecurringIssuesPage() {
             <select
               id="pattern-category"
               value={category}
-              onChange={(event) => setCategory(event.target.value)}
+              onChange={(event) => {
+                setCategory(event.target.value);
+                setPage(0);
+              }}
               className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             >
               <option value="">All categories</option>
