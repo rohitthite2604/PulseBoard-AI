@@ -235,17 +235,28 @@ cd PulseBoard-AI
 
 ### 2. Set Up PostgreSQL
 
-Create a PostgreSQL database:
+Create the database:
 
 ```sql
 CREATE DATABASE pulseboard_ai;
 ```
 
-Make sure PostgreSQL is running and accessible on port `5432`.
+Execute the database schema creation script located at:
 
-The backend expects the database username to be `postgres` by default. Configure the password through the environment variable described below.
+```text
+pulseboard-backend/src/main/resources/db/schema.sql
+```
 
-Hibernate is configured with `ddl-auto: validate`, so the database schema must match the application's entity mappings.
+You can execute the script using pgAdmin's Query Tool or PostgreSQL's `psql` command-line utility.
+
+**Important:** The database schema must be created before starting the backend. Hibernate uses `ddl-auto: validate`, which validates the existing schema without automatically creating or modifying tables.
+
+Ensure PostgreSQL is running and accessible on port `5432`.
+
+The backend uses:
+- Database: `pulseboard_ai`
+- Username: `postgres`
+- Password: Configured through `DB_PASSWORD`.
 
 ### 3. Set Up Ollama
 
