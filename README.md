@@ -457,6 +457,28 @@ The project is currently in its final documentation, cleanup, and portfolio-read
 
 ---
 
+## Application Screenshots
+
+### Dashboard
+<img width="1365" height="597" alt="Screenshot 2026-12-04 171535" src="https://github.com/user-attachments/assets/e30dcc18-6d5d-4a66-9cc6-120a56607700" />
+
+### Feedback Management
+<img width="1365" height="597" alt="Screenshot 2026-12-04 171833" src="https://github.com/user-attachments/assets/b369edd1-d10c-4656-9518-5a12eaedd8ad" />
+
+### CSV Import
+<img width="1364" height="598" alt="Screenshot 2026-12-04 172002" src="https://github.com/user-attachments/assets/9bd45bae-f44e-4785-be25-cc827871a659" />
+
+### AI Processing
+<img width="1363" height="596" alt="Screenshot 2026-12-04 172131" src="https://github.com/user-attachments/assets/97d4f72c-d39a-4cf5-bf07-23bb9f66eea6" />
+
+### Recurring Issues
+<img width="1365" height="599" alt="Screenshot 2026-12-04 172217" src="https://github.com/user-attachments/assets/a56e17c6-ddd2-4ba3-8748-f94dba4f119b" />
+
+### Recurring Issue Details
+<img width="1364" height="598" alt="Screenshot 2026-12-04 172315" src="https://github.com/user-attachments/assets/93057d63-81be-4443-b333-c4661ec0bcda" />
+
+---
+
 ## Author
 
 **PulseBoard AI** — A portfolio project exploring practical applications of Generative AI in customer feedback intelligence.
